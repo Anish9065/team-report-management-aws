@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Team Report Management System — AWS-powered dashboard for managing employee reports across teams">
+    <title>Team Report Management System | AWS Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================================ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+            </div>
+            <span class="brand-text">ReportHub</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="employees" id="nav-employees">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Employees</span>
+            </a>
+            <a href="#" class="nav-item" data-section="teams" id="nav-teams">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <span>Teams</span>
+            </a>
+            <a href="#" class="nav-item" data-section="reports" id="nav-reports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-section="upload" id="nav-upload">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Upload Report</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="aws-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>Powered by AWS</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ============================================================ -->
+    <main class="main-content" id="mainContent">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Search..." id="globalSearch">
+                </div>
+                <div class="user-avatar" id="userAvatar">
+                    <span>A</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ======================================================== -->
+        <!-- DASHBOARD SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section active" id="section-dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card--primary">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statEmployees">8</span>
+                        <span class="stat-label">Employees</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--accent">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTeams">5</span>
+                        <span class="stat-label">Teams</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--success">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statReports">5</span>
+                        <span class="stat-label">Total Reports</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--warning">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statPending">4</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>System Architecture — AWS Services</h2>
+                </div>
+                <div class="card-body">
+                    <div class="arch-grid">
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--ec2">EC2</div>
+                            <h3>Amazon EC2</h3>
+                            <p>Node.js API servers running behind an Application Load Balancer</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--rds">RDS</div>
+                            <h3>Amazon RDS</h3>
+                            <p>MySQL database storing employees, teams, and report metadata</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--s3">S3</div>
+                            <h3>Amazon S3</h3>
+                            <p>Object storage for uploaded report files with versioning enabled</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--lambda">λ</div>
+                            <h3>AWS Lambda</h3>
+                            <p>Serverless function processing pending reports on a schedule</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--alb">ALB</div>
+                            <h3>Load Balancer</h3>
+                            <p>Application Load Balancer distributing traffic across EC2 instances</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--event">EB</div>
+                            <h3>EventBridge</h3>
+                            <p>Scheduled rules triggering Lambda for automated report processing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Reports -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Reports</h2>
+                </div>
+                <div class="card-body">
+                    <table class="data-table" id="recentReportsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Uploaded By</th>
+                                <th>Team</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>Q1 Cloud Migration Report</td>
+                                <td>Amit Sharma</td>
+                                <td><span class="team-badge">Cloud Infrastructure</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-20</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Sales Analytics Dashboard</td>
+                                <td>Priya Patel</td>
+                                <td><span class="team-badge">Data Analytics</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-19</td>
+                            </tr>
+                            <tr>
+                                <td>#3</td>
+                                <td>API Performance Benchmark</td>
+                                <td>Arjun Kumar</td>
+                                <td><span class="team-badge">Backend Development</span></td>
+                                <td><span class="status-badge status--processed">Processed</span></td>
+                                <td>2026-05-18</td>
+                            </tr>
+                            <tr>
+                                <td>#4</td>
+                                <td>CI/CD Pipeline Documentation</td>
+                                <td>Sneha Gupta</td>
+                                <td><span class="team-badge">DevOps</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-17</td>
+                            </tr>
+                            <tr>
+                                <td>#5</td>
+                                <td>Frontend Redesign Proposal</td>
+                                <td>Neha Reddy</td>
+                                <td><span class="team-badge">Frontend Development</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-16</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- EMPLOYEES SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-employees">
+            <div class="section-header">
+                <h2>Employee Directory</h2>
+                <button class="btn btn--primary" id="btnAddEmployee">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Employee
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="data-table" id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Designation</th>
+                                <th>Department</th>
+                                <th>Teams</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Amit Sharma</td><td>amit.sharma@company.com</td><td>Software Engineer</td><td>Engineering</td><td><span class="team-badge">Cloud Infrastructure</span><span class="team-badge">Backend Development</span></td></tr>
+                            <tr><td>2</td><td>Priya Patel</td><td>priya.patel@company.com</td><td>Data Analyst</td><td>Analytics</td><td><span class="team-badge">Data Analytics</span></td></tr>
+                            <tr><td>3</td><td>Rahul Verma</td><td>rahul.verma@company.com</td><td>Project Manager</td><td>Management</td><td><span class="team-badge">Cloud Infrastructure</span><span class="team-badge">Backend Development</span></td></tr>
+                            <tr><td>4</td><td>Sneha Gupta</td><td>sneha.gupta@company.com</td><td>DevOps Engineer</td><td>Engineering</td><td><span class="team-badge">Cloud Infrastructure</span><span class="team-badge">DevOps</span></td></tr>
+                            <tr><td>5</td><td>Vikram Singh</td><td>vikram.singh@company.com</td><td>QA Engineer</td><td>Quality Assurance</td><td><span class="team-badge">Backend Development</span><span class="team-badge">DevOps</span></td></tr>
+                            <tr><td>6</td><td>Neha Reddy</td><td>neha.reddy@company.com</td><td>Frontend Developer</td><td>Engineering</td><td><span class="team-badge">Frontend Development</span><span class="team-badge">Data Analytics</span></td></tr>
+                            <tr><td>7</td><td>Arjun Kumar</td><td>arjun.kumar@company.com</td><td>Backend Developer</td><td>Engineering</td><td><span class="team-badge">Backend Development</span><span class="team-badge">Cloud Infrastructure</span></td></tr>
+                            <tr><td>8</td><td>Kavita Joshi</td><td>kavita.joshi@company.com</td><td>Business Analyst</td><td>Analytics</td><td><span class="team-badge">Data Analytics</span><span class="team-badge">Frontend Development</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- TEAMS SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-teams">
+            <div class="section-header">
+                <h2>Team Management</h2>
+                <button class="btn btn--primary" id="btnAddTeam">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Team
+                </button>
+            </div>
+            <div class="teams-grid" id="teamsGrid">
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Cloud Infrastructure</h3>
+                        <span class="member-count">4 members</span>
+                    </div>
+                    <p class="team-desc">Manages AWS infrastructure and cloud deployments</p>
+                    <div class="team-members">
+                        <span class="member-chip">Amit Sharma</span>
+                        <span class="member-chip member-chip--lead">Rahul Verma ★</span>
+                        <span class="member-chip">Sneha Gupta</span>
+                        <span class="member-chip">Arjun Kumar</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Data Analytics</h3>
+                        <span class="member-count">3 members</span>
+                    </div>
+                    <p class="team-desc">Handles data pipelines, dashboards, and reporting</p>
+                    <div class="team-members">
+                        <span class="member-chip member-chip--lead">Priya Patel ★</span>
+                        <span class="member-chip">Neha Reddy</span>
+                        <span class="member-chip">Kavita Joshi</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Backend Development</h3>
+                        <span class="member-count">4 members</span>
+                    </div>
+                    <p class="team-desc">Develops REST APIs and server-side applications</p>
+                    <div class="team-members">
+                        <span class="member-chip">Amit Sharma</span>
+                        <span class="member-chip">Rahul Verma</span>
+                        <span class="member-chip">Vikram Singh</span>
+                        <span class="member-chip member-chip--lead">Arjun Kumar ★</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Frontend Development</h3>
+                        <span class="member-count">2 members</span>
+                    </div>
+                    <p class="team-desc">Builds user interfaces and client-side applications</p>
+                    <div class="team-members">
+                        <span class="member-chip member-chip--lead">Neha Reddy ★</span>
+                        <span class="member-chip">Kavita Joshi</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>DevOps</h3>
+                        <span class="member-count">2 members</span>
+                    </div>
+                    <p class="team-desc">CI/CD pipelines, monitoring, and automation</p>
+                    <div class="team-members">
+                        <span class="member-chip member-chip--lead">Sneha Gupta ★</span>
+                        <span class="member-chip">Vikram Singh</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- REPORTS SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-reports">
+            <div class="section-header">
+                <h2>All Reports</h2>
+                <div class="filter-group">
+                    <select class="select-filter" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="processed">Processed</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="data-table" id="allReportsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Uploaded By</th>
+                                <th>Team</th>
+                                <th>File</th>
+                                <th>Size</th>
+                                <th>Status</th>
+                                <th>Uploaded</th>
+                                <th>Processed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>Q1 Cloud Migration Report</td>
+                                <td>Amit Sharma</td>
+                                <td><span class="team-badge">Cloud Infrastructure</span></td>
+                                <td class="file-name">q1-cloud-migration.pdf</td>
+                                <td>200 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-20</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Sales Analytics Dashboard</td>
+                                <td>Priya Patel</td>
+                                <td><span class="team-badge">Data Analytics</span></td>
+                                <td class="file-name">sales-analytics.pdf</td>
+                                <td>150 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-19</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>#3</td>
+                                <td>API Performance Benchmark</td>
+                                <td>Arjun Kumar</td>
+                                <td><span class="team-badge">Backend Development</span></td>
+                                <td class="file-name">api-benchmark.pdf</td>
+                                <td>300 KB</td>
+                                <td><span class="status-badge status--processed">Processed</span></td>
+                                <td>2026-05-18</td>
+                                <td>2026-05-18</td>
+                            </tr>
+                            <tr>
+                                <td>#4</td>
+                                <td>CI/CD Pipeline Documentation</td>
+                                <td>Sneha Gupta</td>
+                                <td><span class="team-badge">DevOps</span></td>
+                                <td class="file-name">cicd-docs.pdf</td>
+                                <td>100 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-17</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>#5</td>
+                                <td>Frontend Redesign Proposal</td>
+                                <td>Neha Reddy</td>
+                                <td><span class="team-badge">Frontend Development</span></td>
+                                <td class="file-name">frontend-redesign.pdf</td>
+                                <td>250 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-16</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- UPLOAD SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-upload">
+            <div class="section-header">
+                <h2>Upload New Report</h2>
+            </div>
+            <div class="card upload-card">
+                <div class="card-body">
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reportTitle">Report Title <span class="required">*</span></label>
+                                <input type="text" id="reportTitle" placeholder="e.g., Q2 Performance Analysis" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reportTeam">Team <span class="required">*</span></label>
+                                <select id="reportTeam" required>
+                                    <option value="">Select Team</option>
+                                    <option value="1">Cloud Infrastructure</option>
+                                    <option value="2">Data Analytics</option>
+                                    <option value="3">Backend Development</option>
+                                    <option value="4">Frontend Development</option>
+                                    <option value="5">DevOps</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reportEmployee">Employee <span class="required">*</span></label>
+                                <select id="reportEmployee" required>
+                                    <option value="">Select Employee</option>
+                                    <option value="1">Amit Sharma</option>
+                                    <option value="2">Priya Patel</option>
+                                    <option value="3">Rahul Verma</option>
+                                    <option value="4">Sneha Gupta</option>
+                                    <option value="5">Vikram Singh</option>
+                                    <option value="6">Neha Reddy</option>
+                                    <option value="7">Arjun Kumar</option>
+                                    <option value="8">Kavita Joshi</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reportDescription">Description</label>
+                                <input type="text" id="reportDescription" placeholder="Brief description of the report">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Report File <span class="required">*</span></label>
+                            <div class="file-drop-zone" id="fileDropZone">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <p class="drop-text">Drag & drop your file here, or <span class="browse-link">browse</span></p>
+                                <p class="drop-hint">Supports PDF, DOC, DOCX, TXT (Max 10MB)</p>
+                                <input type="file" id="reportFile" accept=".pdf,.doc,.docx,.txt" hidden>
+                                <div class="file-preview" id="filePreview" style="display:none;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                    <span id="fileName"></span>
+                                    <span id="fileSize"></span>
+                                    <button type="button" id="removeFile" class="remove-file">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary btn--lg" id="submitReport">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                Upload to S3 & Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Upload Flow Diagram -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h2>Upload Flow — How It Works</h2>
+                </div>
+                <div class="card-body">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-number">1</div>
+                            <h4>Upload File</h4>
+                            <p>User selects report file via the dashboard</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">2</div>
+                            <h4>API (EC2 + ALB)</h4>
+                            <p>Request hits ALB, routed to EC2 backend</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">3</div>
+                            <h4>Store in S3</h4>
+                            <p>File uploaded to S3 bucket with metadata</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">4</div>
+                            <h4>Save to RDS</h4>
+                            <p>Report metadata saved to MySQL database</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">5</div>
+                            <h4>Lambda Processes</h4>
+                            <p>EventBridge triggers Lambda to process reports</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Add Employee / Add Team -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic form content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
